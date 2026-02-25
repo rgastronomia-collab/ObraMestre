@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Elite Mobile Executive FULL | v93.1</title>
+
+
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS E RESET GLOBAL
+           ========================================================================== */
+        :root { 
+            --primary: #0f172a; 
+            --accent: #2563eb; 
+            --success: #059669; 
+            --danger: #dc2626; 
+            --bg: #f1f5f9; 
+            --warning: #f59e0b; 
+            --purple: #6366f1; 
+            --card-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); 
+        }
+        
+        body { 
+            font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+            background: var(--bg); 
+            color: var(--primary); 
+            margin: 0; 
+            padding: 0; 
+            font-size: 13px; 
+            line-height: 1.4; 
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container { 
+            width: 100%; 
+            max-width: 100%; 
+            margin: 0 auto; 
+            box-sizing: border-box; 
+            padding-bottom: 110px; 
+        }
+        
+        /* ==========================================================================
+           2. CABEÇALHO E CONTROLES DE PROJETO
+           ========================================================================== */
+        .header { 
+            background: #fff; 
+            padding: 12px; 
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .project-title { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            margin-bottom: 10px; 
+            gap: 10px; 
+        }
+
+        .project-selector { 
+            font-size: 1.1rem; 
+            border: none; 
+            background: #f8fafc; 
+            color: var(--accent); 
+            padding: 10px; 
+            border-radius: 10px; 
+            width: 100%; 
+            font-weight: 900; 
+            appearance: none;
+        }
+
+        .header-tools { 
+            display: flex; 
+            gap: 8px; 
+            overflow-x: auto; 
+            scrollbar-width: none; 
+            padding-bottom: 4px; 
+        }
+        
+        .header-tools::-webkit-scrollbar { 
+            display: none; 
+        }
+
+        /* ==========================================================================
+           3. STATUS BAR INTELIGENTE (ALERTS)
+           ========================================================================== */
+        .status-bar-wrapper {
+            margin: 12px;
+        }
+
+        .status-bar { 
+            padding: 12px; 
+            border-radius: 12px; 
+            display: flex; 
+            flex-direction: column;
+            gap: 5px; 
+            font-weight: 800; 
+            font-size: 11px; 
+            border: 1px solid transparent; 
+        }
+        
+        .status-bar-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+        }
+
+        .sb-ok { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+        .sb-alert { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+        .sb-critical { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+
+        .alert-item {
+            padding: 4px 0;
+            display: block;
+            border-bottom: 1px dashed rgba(0,0,0,0.05);
+        }
+        .alert-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ==========================================================================
+           4. DASHBOARD CARDS
+           ========================================================================== */
+        .dashboard { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px; 
+            padding: 0 12px 12px 12px; 
+        }
+        
+        .card { 
+            background: white; 
+            padding: 12px; 
+            border-radius: 14px; 
+            border-left: 5px solid #cbd5e1; 
+            box-shadow: var(--card-shadow);
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            min-height: 80px;
+        }
+        
+        .card-main { border-left-color: var(--accent); background: #eef2ff; }
+        .card-alert { border-left-color: var(--danger); background: #fff1f2; }
+        .card-free { border-left-color: var(--success); background: #f0fdf4; }
+        .card-free.negative { border-left-color: var(--danger); background: #fef2f2; }
+        .card-time { border-left-color: var(--purple); background: #faf5ff; }
+
+        .card small { 
+            font-size: 0.65rem; 
+            color: #64748b; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            display: block; 
+            margin-bottom: 4px; 
+        }
+        
+        .card h2 { 
+            margin: 0; 
+            font-size: 1.05rem; 
+            font-weight: 900; 
+            letter-spacing: -0.5px; 
+        }
+        
+        .intel-box { 
+            font-size: 9px; 
+            color: #64748b; 
+            margin-top: 6px; 
+            font-weight: 700; 
+            border-top: 1px solid rgba(0,0,0,0.05); 
+            padding-top: 4px; 
+        }
+
+        /* ==========================================================================
+           5. NAVEGAÇÃO E TABS
+           ========================================================================== */
+        .tabs { 
+            display: flex; 
+            overflow-x: auto; 
+            background: #fff; 
+            position: sticky; 
+            top: 105px; 
+            z-index: 900; 
+            border-bottom: 1px solid #e2e8f0; 
+            scrollbar-width: none;
+        }
+        
+        .tab-btn { 
+            padding: 14px 18px; 
+            border: none; 
+            background: none; 
+            white-space: nowrap;
+            font-weight: 800; 
+            color: #94a3b8; 
+            font-size: 10px; 
+            border-bottom: 3px solid transparent;
+            text-transform: uppercase; 
+            transition: 0.2s;
+        }
+        
+        .tab-btn.active { 
+            color: var(--accent); 
+            border-bottom-color: var(--accent); 
+        }
+
+        .tab-content { 
+            padding: 15px; 
+            display: none; 
+            animation: fadeIn 0.3s ease; 
+        }
+        
+        .tab-content.active { 
+            display: block; 
+        }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(5px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* ==========================================================================
+           6. LISTAS E ITENS (AGENDA, GASTOS, ORÇAMENTOS)
+           ========================================================================== */
+        .section-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin: 15px 0 10px; 
+        }
+        
+        .section-header h3 { 
+            margin: 0; 
+            font-size: 12px; 
+            text-transform: uppercase; 
+            color: #64748b; 
+            font-weight: 900; 
+        }
+
+        .list-item { 
+            background: white; 
+            padding: 14px; 
+            border-radius: 12px; 
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03); 
+            border: 1px solid #e2e8f0;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        
+        .list-item.pago { 
+            opacity: 0.6; 
+            background: #f8fafc; 
+            border-style: dashed; 
+        }
+        
+        .item-main { 
+            flex: 1; 
+            padding-right: 10px; 
+        }
+        
+        .item-title { 
+            font-weight: 800; 
+            font-size: 13px; 
+            display: block; 
+            margin-bottom: 2px; 
+        }
+        
+        .item-sub { 
+            font-size: 10px; 
+            color: #64748b; 
+            font-weight: 600; 
+        }
+        
+        .item-side { 
+            text-align: right; 
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+        
+        .item-price { 
+            display: block; 
+            font-weight: 900; 
+            font-size: 13px; 
+        }
+        
+        .pill { 
+            display: inline-block; 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+            font-size: 8px; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+        }
+        
+        .pill-warn { background: #fffbeb; color: #92400e; }
+        .pill-success { background: #dcfce7; color: #166534; }
+        .pill-danger { background: #fef2f2; color: #991b1b; }
+        .pill-purple { background: #f3e8ff; color: #6b21a8; }
+        .pill-janela { background: #e0f2fe; color: #0369a1; border: 1px dashed #7dd3fc; }
+
+        /* ==========================================================================
+           7. CALENDÁRIO E LOGÍSTICA
+           ========================================================================== */
+        .cal-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 12px; 
+        }
+        
+        .cal-grid-head { 
+            display: grid; 
+            grid-template-columns: repeat(7, 1fr); 
+            gap: 2px; 
+            margin-bottom: 4px; 
+        }
+        
+        .cal-day-name { 
+            font-size: 9px; 
+            text-align: center; 
+            font-weight: 900; 
+            color: #64748b; 
+            padding-bottom: 5px; 
+        }
+        
+        .cal-grid { 
+            display: grid; 
+            grid-template-columns: repeat(7, 1fr); 
+            gap: 2px; 
+        }
+        
+        .cal-day { 
+            background: #fff; 
+            border: 1px solid #e2e8f0; 
+            min-height: 85px; 
+            padding: 4px; 
+            position: relative; 
+            border-radius: 4px; 
+            overflow: hidden; 
+        }
+        
+        .cal-num { 
+            font-size: 10px; 
+            font-weight: 900; 
+            color: #cbd5e1; 
+            text-align: right; 
+        }
+        
+        .cal-day.today { 
+            border: 2px solid var(--accent); 
+            background: #eff6ff; 
+        }
+        
+        .cal-day.today .cal-num { 
+            color: var(--accent); 
+        }
+        
+        .cal-events { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 3px; 
+            margin-top: 4px; 
+        }
+        
+        .event-dot { 
+            height: 6px; 
+            border-radius: 3px; 
+            width: 100%; 
+            border: 1px solid rgba(0,0,0,0.05); 
+        }
+
+        /* Expansão do detalhe do dia no calendário */
+        .log-item-expand { 
+            background: #f8fafc; 
+            border: 1px solid #e2e8f0; 
+            padding: 15px; 
+            border-radius: 12px; 
+            margin-bottom: 10px; 
+        }
+        
+        .log-tag { 
+            font-size: 9px; 
+            font-weight: 900; 
+            padding: 3px 6px; 
+            border-radius: 4px; 
+            text-transform: uppercase; 
+            margin-right: 5px; 
+        }
+
+        /* ==========================================================================
+           8. MODAIS, FORMULÁRIOS E BOTÕES
+           ========================================================================== */
+        .modal { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(15, 23, 42, 0.8); 
+            z-index: 3000; 
+            display: none; 
+            align-items: flex-end; 
+        }
+        
+        .modal-content { 
+            background: white; 
+            width: 100%; 
+            max-height: 95vh; 
+            border-radius: 20px 20px 0 0; 
+            padding: 20px; 
+            overflow-y: auto; 
+            box-sizing: border-box; 
+            box-shadow: 0 -10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .modal-grid { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 15px; 
+        }
+        
+        input, select, textarea { 
+            width: 100%; 
+            padding: 14px; 
+            border: 1.5px solid #e2e8f0; 
+            border-radius: 10px; 
+            font-size: 16px; 
+            background: #f8fafc; 
+            box-sizing: border-box; 
+        }
+        
+        input:focus { 
+            border-color: var(--accent); 
+            outline: none; 
+            background: #fff; 
+        }
+        
+        label { 
+            font-size: 10px; 
+            font-weight: 800; 
+            color: #475569; 
+            margin-bottom: 4px; 
+            display: block; 
+            text-transform: uppercase; 
+        }
+
+        .btn-action { 
+            padding: 14px; 
+            border-radius: 10px; 
+            border: none; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            font-size: 11px; 
+            text-align: center; 
+            cursor: pointer; 
+        }
+        
+        .btn-small {
+            padding: 6px 10px;
+            font-size: 9px;
+            border-radius: 6px;
+        }
+
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-purple { background: var(--purple); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-outline { background: white; border: 1px solid #cbd5e1; color: var(--primary); }
+
+        .val-box { 
+            background: #fff; 
+            border: 1px solid #cbd5e1; 
+            padding: 10px; 
+            border-radius: 8px; 
+            text-align: center; 
+            font-weight: 900; 
+            color: var(--accent); 
+        }
+
+        .fab-container { 
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
+            z-index: 2000; 
+        }
+        
+        .btn-fab { 
+            width: 56px; 
+            height: 56px; 
+            border-radius: 28px; 
+            border: none; 
+            color: white; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 24px; 
+            cursor: pointer; 
+        }
+
+        /* ==========================================================================
+           9. BARRA DE FILTRO E AÇÕES EM MASSA
+           ========================================================================== */
+        .filter-bar { 
+            background: #fff; 
+            padding: 12px; 
+            border-radius: 12px; 
+            border: 1px solid #e2e8f0; 
+            margin-bottom: 15px; 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px; 
+        }
+        
+        .bulk-panel { 
+            background: #eef2ff; 
+            padding: 12px; 
+            border-radius: 12px; 
+            margin-bottom: 12px; 
+            display: none; 
+            align-items: center; 
+            justify-content: space-between; 
+            border: 1px solid var(--accent); 
+        }
+
+        /* ==========================================================================
+           10. TOAST E FLUXO DE CAIXA
+           ========================================================================== */
+        .toast { 
+            position: fixed; 
+            top: 20px; 
+            left: 20px; 
+            right: 20px; 
+            z-index: 4000; 
+            background: #0f172a; 
+            color: white; 
+            padding: 16px; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            font-size: 11px; 
+            text-align: center; 
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2); 
+            animation: slideDown 0.3s ease; 
+        }
+        
+        @keyframes slideDown { 
+            from { transform: translateY(-100%); opacity: 0; } 
+            to { transform: translateY(0); opacity: 1; } 
+        }
+
+        .fluxo-card { 
+            background: #fff; 
+            padding: 12px; 
+            border-radius: 12px; 
+            margin-bottom: 8px; 
+            border: 1px solid #e2e8f0; 
+            display: grid; 
+            grid-template-columns: 1fr 1fr 1fr; 
+            align-items: center; 
+        }
+        
+        .fluxo-mes { 
+            font-weight: 900; 
+            color: var(--primary); 
+            font-size: 11px; 
+        }
+        
+        .fluxo-vals { 
+            text-align: center; 
+            font-size: 10px; 
+            font-weight: 700; 
+            color: #64748b; 
+        }
+        
+        .fluxo-saldo { 
+            text-align: right; 
+            font-weight: 900; 
+            font-size: 13px; 
+        }
+        
+        .buttons-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<div class="container">
+    <div class="header">
+        <div class="project-title">
+            <select id="project-selector" class="project-selector" onchange="handleProjectChange(this.value)"></select>
+            <button class="btn-action" style="background:#f1f5f9; padding: 10px;" onclick="renameProject()">✏️</button>
+        </div>
+        <div class="header-tools">
+            <button class="btn-action btn-purple" onclick="exportarDados()">💾 BACKUP GERAL</button>
+            <button class="btn-action" style="background:#fff; border:1px solid #ddd" onclick="document.getElementById('input-import').click()">📥 IMPORTAR</button>
+            <input type="file" id="input-import" style="display:none" accept=".json" onchange="importarDados(this)">
+            <button class="btn-action" style="background:#fff; border:1px solid #ddd" onclick="exportarCSV()">📊 EXCEL</button>
+        </div>
+    </div>
+
+    <div class="status-bar-wrapper">
+        <div id="status-bar" class="status-bar sb-ok">
+            <div class="status-bar-header">
+                <span id="sb-icon">✅</span> 
+                <span id="sb-text">SISTEMA ONLINE - Nenhuma Pendência</span>
+            </div>
+            <div id="sb-alerts-container"></div>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="card card-time">
+            <small>Saldo Inicial</small>
+            <input type="text" id="dash-saldo" oninput="formatCurrencyMask(this); updateGlobal()" style="border:none; background:transparent; font-weight:900; font-size:1.05rem; padding:0; width:100%" placeholder="R$ 0,00">
+            <input type="date" id="dash-data-saldo" onchange="updateGlobal()" style="border:none; background:transparent; font-size:9px; color:var(--purple); font-weight:700;">
+        </div>
+        <div class="card card-main">
+            <div style="display: flex; justify-content: space-between;">
+                <small>Caixa (Realizado)</small>
+                <button onclick="abrirAjusteSaldo()" style="background:none; border:none; color:var(--accent); font-size:10px; font-weight:900;">🔄 AJUSTAR</button>
+            </div>
+            <h2 id="card-caixa">R$ 0,00</h2>
+            <div class="intel-box" id="intel-runway">Análise de Burn Rate...</div>
+        </div>
+        <div class="card card-free" id="card-livre-box">
+            <small>Saldo Livre (Caixa - Dívidas)</small>
+            <h2 id="card-livre">R$ 0,00</h2>
+            <div class="intel-box">Fôlego financeiro atual.</div>
+        </div>
+        <div class="card card-alert">
+            <small>Comprometimento (A Pagar)</small>
+            <h2 id="card-futuro" style="color:var(--danger)">R$ 0,00</h2>
+            <div id="intel-divida" class="intel-box">0 parcelas pendentes.</div>
+        </div>
+        <div class="card card-time">
+            <small>Prazo de Entrega</small>
+            <h2 id="card-countdown">-- dias</h2>
+            <input type="date" id="delivery-date-picker" onchange="updateDeliveryDate(this.value)" style="border:none; background:transparent; font-size:9px; font-weight:700; color:var(--purple);">
+        </div>
+        <div class="card">
+            <small>Dívida de Cartão</small>
+            <h2 id="card-cartao-total">R$ 0,00</h2>
+            <div class="intel-box" onclick="tab(null, 'aba-cartao')">Ver faturas ➔</div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button id="tab-btn-agenda" class="tab-btn active" onclick="tab(event, 'aba-agenda')">🗓️ Agenda</button>
+        <button id="tab-btn-entregas" class="tab-btn" onclick="tab(event, 'aba-entregas')">🚚 Logística</button>
+        <button id="tab-btn-gastos" class="tab-btn" onclick="tab(event, 'aba-gastos')">💸 Gastos</button>
+        <button id="tab-btn-cotacoes" class="tab-btn" onclick="tab(event, 'aba-cotacoes')">🔍 Orçamentos</button>
+        <button id="tab-btn-fluxo" class="tab-btn" onclick="tab(event, 'aba-fluxo')">📈 Fluxo</button>
+        <button id="tab-btn-cartao" class="tab-btn" onclick="tab(event, 'aba-cartao')">💳 Cartão</button>
+        <button id="tab-btn-entradas" class="tab-btn" onclick="tab(event, 'aba-entradas')">💰 Entradas</button>
+    </div>
+
+    <div id="aba-agenda" class="tab-content active">
+        <div id="header-filtro-agenda"></div> 
+        <div id="bulk-agenda" class="bulk-panel">
+            <span id="bulk-agenda-count" style="font-weight:900; color:var(--accent)">0 selecionados</span>
+            <div style="display:flex; gap:8px;">
+                <button class="btn-action btn-success" style="padding:6px 12px" onclick="bulkExecute('agenda', 'pagar')">PAGAR</button>
+                <button class="btn-action btn-danger" style="padding:6px 12px" onclick="bulkExecute('agenda', 'deletar')">EXCLUIR</button>
+            </div>
+        </div>
+        <div id="corpo-agenda"></div>
+    </div>
+
+    <div id="aba-entregas" class="tab-content">
+        <div class="cal-header">
+            <button class="btn-action" style="padding:8px" onclick="mudarMes(-1)">◀</button>
+            <h3 id="cal-mes-ano" style="margin:0; font-weight:900; text-transform:uppercase; font-size:12px">MÊS ANO</h3>
+            <button class="btn-action" style="padding:8px" onclick="mudarMes(1)">▶</button>
+        </div>
+        <div class="cal-grid-head">
+            <div class="cal-day-name">DOM</div>
+            <div class="cal-day-name">SEG</div>
+            <div class="cal-day-name">TER</div>
+            <div class="cal-day-name">QUA</div>
+            <div class="cal-day-name">QUI</div>
+            <div class="cal-day-name">SEX</div>
+            <div class="cal-day-name">SÁB</div>
+        </div>
+        <div id="cal-dias" class="cal-grid"></div>
+        <button class="btn-action btn-danger" style="width:100%; margin-top:20px" onclick="abrirModalRetirada()">🚨 AGENDAR RETIRADA / ESTORNO</button>
+    </div>
+
+    <div id="aba-gastos" class="tab-content">
+        <div class="filter-bar">
+            <input type="text" id="filtro-texto" placeholder="Buscar..." oninput="render()" style="padding:10px; margin:0">
+            <select id="filtro-cat" onchange="render()" style="padding:10px; margin:0"><option value="">Categorias</option></select>
+        </div>
+        <div id="bulk-gastos" class="bulk-panel">
+            <span id="bulk-gastos-count">0 sel.</span>
+            <button class="btn-action btn-danger" onclick="bulkExecute('out', 'deletar')">EXCLUIR COMPRAS</button>
+        </div>
+        <div id="corpo-gastos"></div>
+    </div>
+
+    <div id="aba-cotacoes" class="tab-content">
+        <div id="corpo-cotacoes"></div>
+    </div>
+
+    <div id="aba-fluxo" class="tab-content">
+        <div style="background:white; padding:15px; border-radius:15px; margin-bottom:15px; border:1px solid #e2e8f0;">
+            <label>Simular compra (R$):</label>
+            <input type="text" id="sim-val" oninput="formatCurrencyMask(this); render();" placeholder="R$ 0,00">
+            <div id="sim-result-box" style="margin-top:10px; padding:12px; border-radius:10px; font-weight:900; font-size:10px; text-align:center; background:#f1f5f9; color:#475569">SIMULAR IMPACTO</div>
+        </div>
+        <div id="corpo-fluxo"></div>
+    </div>
+
+    <div id="aba-cartao" class="tab-content">
+        <button class="btn-action btn-purple" style="width:100%; margin-bottom:15px" onclick="abrirModalCartao()">⚙️ CONFIGURAR MEUS CARTÕES</button>
+        <div id="corpo-cartao"></div>
+        <h3 style="margin:20px 0 10px; font-size:11px; color:#64748b; font-weight:800; text-transform:uppercase;">Histórico de Faturas Pagas</h3>
+        <div id="corpo-cartao-historico"></div>
+    </div>
+
+    <div id="aba-entradas" class="tab-content">
+        <div id="corpo-entradas"></div>
+    </div>
+</div>
+
+<div class="fab-container">
+    <button class="btn-fab btn-warning" onclick="abrirModal('cot-new')">🔍</button>
+    <button class="btn-fab btn-purple" onclick="abrirModal('in')">💰</button>
+    <button class="btn-fab btn-success" onclick="abrirModal('out')">+</button>
+</div>
+
+<div id="modal" class="modal">
+    <form class="modal-content" onsubmit="event.preventDefault(); salvar();">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3 id="m-titulo" style="margin:0; color:var(--accent); font-weight:900; text-transform:uppercase;">LANÇAMENTO</h3>
+            <button type="button" onclick="fecharModal()" style="background:none; border:none; font-size:24px; color:#94a3b8;">&times;</button>
+        </div>
+        
+        <input type="hidden" id="m-tipo">
+        <input type="hidden" id="m-id-orig">
+        
+        <div class="modal-grid">
+            <div>
+                <label id="lbl-desc">Descrição / Item *</label>
+                <input type="text" id="m-desc" required>
+            </div>
+            
+            <div id="m-div-cat-out">
+                <label>Categoria</label>
+                <select id="m-cat" onchange="toggleNovaCat()"></select>
+                <input type="text" id="m-novo-cat" placeholder="Nova categoria..." style="display:none; margin-top:5px;">
+            </div>
+            
+            <div id="m-div-cat-in" style="display:none">
+                <label>Tipo de Entrada</label>
+                <select id="m-cat-in">
+                    <option value="Salário">Salário</option>
+                    <option value="Extra">Extra</option>
+                    <option value="Aporte">Aporte</option>
+                    <option value="Rendimentos">Rendimentos</option>
+                    <option value="Ajuste de Saldo">Ajuste de Saldo</option>
+                </select>
+            </div>
+            
+            <div id="m-div-in-freq" style="display:none; background: #f1f5f9; padding: 15px; border-radius: 12px;">
+                <label>Recorrência</label>
+                <select id="in-freq" onchange="toggleInFreqOptions()" style="margin-bottom:10px;">
+                    <option value="unica">Única (1x)</option>
+                    <option value="semanal">Semanal</option>
+                    <option value="mensal">Mensal</option>
+                </select>
+                <div id="div-in-weeks" style="display:none;">
+                    <label>Quantas Semanas?</label>
+                    <input type="number" id="in-weeks" value="4">
+                </div>
+                <div id="div-in-months" style="display:none;">
+                    <label>Quantos Meses?</label>
+                    <input type="number" id="in-months" value="12">
+                </div>
+            </div>
+            
+            <div id="m-div-forn" style="display:none;">
+                <label>Fornecedor</label>
+                <input type="text" id="m-forn" onblur="checkProviderMemory(this.value)" style="margin-bottom:10px;">
+                <label>WhatsApp</label>
+                <input type="text" id="m-tel">
+            </div>
+            
+            <div id="m-div-amb">
+                <label>Ambiente</label>
+                <select id="m-amb" onchange="toggleNovoAmb()"></select>
+                <input type="text" id="m-novo-amb" style="display:none; margin-top:5px;">
+            </div>
+            
+            <div id="m-div-data-prazo">
+                <label id="lbl-data">Data de Lançamento / Início</label>
+                <input type="date" id="m-data">
+            </div>
+            
+            <div id="m-div-budget" style="display:none;">
+                <label>Budget Alvo (R$)</label>
+                <input type="text" id="m-budget" oninput="formatCurrencyMask(this)">
+            </div>
+            
+            <div id="m-div-valor">
+                <label id="lbl-valor-principal">Valor Total (R$)</label>
+                <input type="text" id="m-valor" oninput="formatCurrencyMask(this)">
+            </div>
+            
+            <div id="m-div-finan" style="display:none;">
+                <label>Meio de Pagamento</label>
+                <select id="m-metodo" onchange="toggleMetodo()" style="margin-bottom:10px;">
+                    <option value="PIX">PIX</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                </select>
+                
+                <div id="div-cartao-nome" style="display:none; margin-bottom:10px;">
+                    <label>Selecionar Cartão</label>
+                    <select id="m-cartao"></select>
+                </div>
+                
+                <label>Condição de Pagamento</label>
+                <select id="m-pagto" onchange="toggleCondicao()">
+                    <option value="parc">Parcelas Fixas</option>
+                    <option value="perc">Sinal % + Final %</option>
+                    <option value="mix">Sinal % + Saldo Parcelado</option>
+                </select>
+            </div>
+            
+            <div id="d-parc" style="display:none; background:#f8fafc; padding:15px; border-radius:12px;">
+                <label>Qtd Parcelas</label>
+                <input type="number" id="m-qtd" value="1" oninput="calcTudo()" style="margin-bottom:10px;">
+                <label>Valor Parcela</label>
+                <div id="parc-fixa-val" class="val-box">R$ 0,00</div>
+                <div id="div-m-data-i" style="margin-top:10px;">
+                    <label>Data 1ª Parcela</label>
+                    <input type="date" id="m-data-i">
+                </div>
+            </div>
+            
+            <div id="d-perc" style="display:none; background:#f8fafc; padding:15px; border-radius:12px;">
+                <label>% Sinal</label>
+                <input type="number" id="p1-perc" value="30" oninput="calcTudo()">
+                <div id="p1-val-label" class="val-box" style="margin:8px 0">R$ 0,00</div>
+                <input type="date" id="p1-data" style="margin-bottom:15px;">
+                <label>% Final</label>
+                <input type="number" id="p2-perc" value="70" readonly>
+                <div id="p2-val-label" class="val-box" style="margin:8px 0">R$ 0,00</div>
+                <input type="date" id="p2-data">
+            </div>
+            
+            <div id="d-mix" style="display:none; background:#f8fafc; padding:15px; border-radius:12px;">
+                <label>% Sinal</label>
+                <input type="number" id="mix-sinal-p" value="50" oninput="calcTudo()">
+                <div id="mix-sinal-v" class="val-box" style="margin:8px 0">R$ 0,00</div>
+                <input type="date" id="mix-sinal-d" style="margin-bottom:15px;">
+                <label>Qtd Parc. Saldo</label>
+                <input type="number" id="mix-parc-qtd" value="5" oninput="calcTudo()">
+                <div id="mix-parc-v" class="val-box" style="margin:8px 0">R$ 0,00</div>
+                <input type="date" id="mix-parc-d">
+            </div>
+            
+            <div>
+                <label>Notas / Observações</label>
+                <textarea id="m-obs" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div style="margin-top:25px; display:grid; grid-template-columns: 2fr 1fr; gap:12px;">
+            <button type="submit" id="btn-salvar" class="btn-action btn-success">GRAVAR LANÇAMENTO</button>
+            <button type="button" class="btn-action" style="background:#eee" onclick="fecharModal()">CANCELAR</button>
+        </div>
+    </form>
+</div>
+
+<div id="modal-retirada" class="modal">
+    <form class="modal-content" onsubmit="event.preventDefault(); salvarRetirada();">
+        <h3 style="color:var(--danger); margin:0 0 20px 0; font-weight:900;">RETIRADA E ESTORNO</h3>
+        <label>Vincular a Gasto Realizado</label>
+        <select id="r-vinc-gasto" required onchange="sugerirValorEstorno(this.value)" style="margin-bottom:15px;"></select>
+        <label>Descrição da Retirada</label>
+        <input type="text" id="r-desc" placeholder="Ex: Devolução de Material" required style="margin-bottom:15px;">
+        <label>Data Agendada</label>
+        <input type="date" id="r-data" required style="margin-bottom:15px;">
+        <label>Valor do Estorno</label>
+        <input type="text" id="r-valor" oninput="formatCurrencyMask(this)" placeholder="R$ 0,00" required>
+        <div style="margin-top:25px; display:grid; gap:12px;">
+            <button type="submit" class="btn-action btn-danger">SALVAR AGENDAMENTO</button>
+            <button type="button" class="btn-action" onclick="document.getElementById('modal-retirada').style.display='none'">VOLTAR</button>
+        </div>
+    </form>
+</div>
+
+<div id="modal-logistica-dia" class="modal">
+    <div class="modal-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h3 id="ml-dia-titulo" style="margin:0; color:var(--accent); font-weight:900;">DETALHES DO DIA</h3>
+            <button onclick="document.getElementById('modal-logistica-dia').style.display='none'" style="background:none; border:none; font-size:24px;">&times;</button>
+        </div>
+        <div id="ml-dia-corpo"></div>
+        <button class="btn-action" style="width:100%; background:#eee; margin-top:15px;" onclick="document.getElementById('modal-logistica-dia').style.display='none'">FECHAR</button>
+    </div>
+</div>
+
+<div id="modal-logistica" class="modal">
+    <form class="modal-content" onsubmit="event.preventDefault(); salvarAgendamentoLogistica();">
+        <h3 id="ml-titulo" style="margin:0 0 20px 0; color:var(--accent); font-weight:900;">AGENDAR LOGÍSTICA</h3>
+        <input type="hidden" id="ml-gid">
+        <label>Tipo de Agendamento</label>
+        <select id="ml-tipo-data" onchange="toggleJanelaLogistica()" style="margin-bottom:15px;">
+            <option value="fixa">Data Fixa</option>
+            <option value="janela">Intervalo (Janela de Entrega)</option>
+        </select>
+        <div id="ml-div-fixa">
+            <label>Data de Entrega</label>
+            <input type="date" id="ml-data-unica">
+        </div>
+        <div id="ml-div-janela" style="display:none;">
+            <label>A partir de</label>
+            <input type="date" id="ml-data-ini" style="margin-bottom:10px;">
+            <label>Até o dia</label>
+            <input type="date" id="ml-data-fim">
+        </div>
+        <div style="margin-top:25px; display:grid; gap:12px;">
+            <button type="submit" class="btn-action btn-success">CONFIRMAR LOGÍSTICA</button>
+            <button type="button" class="btn-action" onclick="document.getElementById('modal-logistica').style.display='none'">CANCELAR</button>
+        </div>
+    </form>
+</div>
+
+<div id="modal-config-cartao" class="modal">
+    <div class="modal-content">
+        <h3 style="margin:0 0 20px 0; color:var(--purple); font-weight:900;">MEUS CARTÕES</h3>
+        <div id="lista-cartoes-config" style="margin-bottom:20px;"></div>
+        <div style="background:#f8fafc; padding:15px; border-radius:15px; border:1px solid #e2e8f0;">
+            <label>Novo Cartão</label>
+            <input type="text" id="nc-nome" placeholder="Nome (Ex: Nubank)" style="margin-bottom:10px;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:15px;">
+                <div><label>Dia Fech.</label><input type="number" id="nc-fech" min="1" max="31"></div>
+                <div><label>Dia Venc.</label><input type="number" id="nc-venc" min="1" max="31"></div>
+            </div>
+            <button class="btn-action btn-success" style="width:100%" onclick="addNovoCartao()">+ ADICIONAR CARTÃO</button>
+        </div>
+        <button class="btn-action" style="width:100%; margin-top:20px; background:#eee" onclick="document.getElementById('modal-config-cartao').style.display='none'">FECHAR</button>
+    </div>
+</div>
+
+<div id="custom-dialog" class="modal" style="z-index: 5000;">
+    <div class="modal-content" style="text-align:center; padding-bottom:30px;">
+        <h3 id="cd-title" style="margin-top:0; font-weight:900;">Atenção</h3>
+        <p id="cd-msg" style="font-size:15px; color:#475569; line-height:1.5;"></p>
+        <input type="text" id="cd-input" style="display:none; margin:20px 0; text-align:center; font-weight:900; font-size:1.2rem; border-color:var(--accent);">
+        <input type="date" id="cd-input-date" style="display:none; margin:20px 0; text-align:center; font-weight:900; font-size:1.2rem; border-color:var(--purple);">
+        <div style="display:grid; gap:12px; margin-top:25px;">
+            <button class="btn-action btn-success" id="cd-btn-ok">CONFIRMAR</button>
+            <button class="btn-action" style="background:#eee" onclick="fecharDialog()">CANCELAR</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /**
+     * ==========================================================================
+     * ENGINE ELITE MASTER v93.1 - INTELIGÊNCIA MOBILE E LOGÍSTICA
+     * ==========================================================================
+     */
+
+    // Definição da estrutura básica do banco de dados (Projeto)
+    function defaultDb(name = 'Novo Projeto') {
+        return { 
+            in: [], 
+            out: [], 
+            cot: [], 
+            ambs: ['Sala', 'Cozinha', 'Geral', 'Suíte', 'Varanda'], 
+            cats: ['Material', 'Mão de Obra', 'Documentação', 'Compra da Casa', 'Arquiteta', 'Visita Técnica', 'Ajuste de Saldo', 'Móveis', 'Decoração'], 
+            projectName: name, 
+            lastBackup: 0, 
+            deliveryDate: '', 
+            saldoInicial: 0, 
+            dataSaldoInicial: '',
+            faturasPagas: [], 
+            retiradas: [], 
+            cards: []
+        };
+    }
+
+    // Inicialização do LocalStorage e migração de dados seguros
+    let appData = JSON.parse(localStorage.getItem('elite_app_data'));
+    if (!appData) {
+        appData = { current: 'Meu Projeto', projects: {} };
+        appData.projects[appData.current] = defaultDb(appData.current);
+        localStorage.setItem('elite_app_data', JSON.stringify(appData));
+    }
+
+    let db = appData.projects[appData.current];
+    // Garantir que as chaves de migração existam em bases antigas
+    if(!db.retiradas) db.retiradas = []; 
+    if(!db.faturasPagas) db.faturasPagas = [];
+    if(!db.cards) db.cards = [];
+
+    // Variáveis de escopo global para o Calendário
+    const hoje = new Date();
+    let calMes = hoje.getMonth();
+    let calAno = hoje.getFullYear();
+
+    /**
+     * SALVAMENTO NO LOCALSTORAGE
+     */
+    function save() { 
+        appData.projects[appData.current] = db; 
+        localStorage.setItem('elite_app_data', JSON.stringify(appData)); 
+    }
+
+    /**
+     * FORMATAÇÃO DE MOEDA (BRL)
+     */
+    function fmt(v) { 
+        return (v || 0).toLocaleString('pt-br', { style: 'currency', currency: 'BRL' }); 
+    }
+    
+    function formatCurrencyMask(el) {
+        if(!el) return;
+        let value = el.value.replace(/\D/g, ''); 
+        if(!value) value = '0';
+        el.value = (parseInt(value) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); 
+        if(document.getElementById('modal').style.display === 'flex') calcTudo();
+    }
+    
+    function getRawValue(elId) { 
+        let el = typeof elId === 'string' ? document.getElementById(elId) : elId;
+        if(!el) return 0;
+        let val = el.value.replace(/\D/g, ''); 
+        return val ? parseInt(val) / 100 : 0; 
+    }
+
+    /**
+     * NOTIFICAÇÃO (TOAST)
+     */
+    function showToast(m, type = 'success') { 
+        const c = document.getElementById('toast-container');
+        const t = document.createElement('div'); 
+        t.className = 'toast'; 
+        t.style.background = type === 'success' ? '#0f172a' : '#dc2626';
+        t.innerText = m;
+        c.appendChild(t); 
+        setTimeout(() => { 
+            t.style.opacity = '0'; 
+            setTimeout(() => t.remove(), 400); 
+        }, 3000);
+    }
+
+    /**
+     * MUDANÇA DE ABAS (TABS)
+     */
+    function tab(e, n) { 
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none'); 
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); 
+        document.getElementById(n).style.display = 'block'; 
+        
+        const targetBtn = e ? e.currentTarget : document.getElementById('tab-btn-' + n.replace('aba-', ''));
+        if(targetBtn) targetBtn.classList.add('active'); 
+        
+        if(n === 'aba-agenda') document.getElementById('header-filtro-agenda').innerHTML = '';
+        render();
+    }
+
+    /**
+     * ==========================================================================
+     * FUNÇÃO PRINCIPAL: RENDERIZAÇÃO E PROCESSAMENTO DA INTELIGÊNCIA V93
+     * ==========================================================================
+     */
+    function render() {
+        // 1. Renderiza o Seletor de Projetos
+        const sel = document.getElementById('project-selector');
+        sel.innerHTML = Object.keys(appData.projects).map(p => 
+            `<option value="${p}" ${p === appData.current ? 'selected' : ''}>${p}</option>`
+        ).join('') + `<option value="NOVO_PROJETO">+ NOVA OBRA...</option>`;
+
+        // 2. Dashboard - Saldo Inicial e Prazos
+        document.getElementById('dash-saldo').value = db.saldoInicial ? db.saldoInicial.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
+        document.getElementById('dash-data-saldo').value = db.dataSaldoInicial || '';
+        document.getElementById('delivery-date-picker').value = db.deliveryDate;
+
+        if (db.deliveryDate) {
+            const diff = Math.ceil((new Date(db.deliveryDate + "T23:59:59") - hoje) / 86400000);
+            document.getElementById('card-countdown').innerText = diff + " dias";
+        } else { 
+            document.getElementById('card-countdown').innerText = "-- dias"; 
+        }
+
+        // 3. Processamento Financeiro Global
+        let tInRealizado = db.in.filter(x => new Date(x.data + "T23:59:59") <= hoje).reduce((a,b) => a + b.valor, 0);
+        let tPagoOut = 0;
+        let tFuturo = 0;
+        let tCPT = 0; // Cartão Para Pagar Total
+        let parcelasAgenda = [];
+
+        let hojeStr = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
+        let alerts = [];
+        let criticalCount = 0;
+
+        // Processa as Saídas e Parcelas
+        db.out.forEach(g => {
+            // Regra Logística: Analisar as Entregas no calendário para Alertas
+            if(g.dataEntrega && !g.entregue) {
+                const dIni = new Date(g.dataEntrega + "T12:00:00");
+                const dFim = g.dataEntregaFim ? new Date(g.dataEntregaFim + "T12:00:00") : dIni;
+                const dHoje = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate(), 12, 0, 0);
+
+                if(dHoje >= dIni && dHoje <= dFim) {
+                    alerts.push(`<span class="alert-item" style="color:var(--warning)" onclick="tab(null, 'aba-entregas')">🚚 RECEBER HOJE: ${g.desc}</span>`);
+                } else if(dHoje > dFim) { 
+                    criticalCount++; 
+                    alerts.push(`<span class="alert-item" style="color:var(--danger)" onclick="tab(null, 'aba-entregas')">🚨 ENTREGA ATRASADA: ${g.desc}</span>`); 
+                }
+            }
+
+            g.parcelas.forEach((p, idx) => {
+                const isCartao = (g.metodo === "Cartão de Crédito");
+                const dv = new Date(p.data + "T12:00:00");
+                const diasParaVencer = Math.ceil((dv - hoje) / 86400000);
+
+                if(p.paga) {
+                    tPagoOut += p.valor;
+                } else {
+                    tFuturo += p.valor;
+                    
+                    // Lógica de alerta para contas próximas ou vencidas (Não cartão)
+                    if(!isCartao && diasParaVencer <= 7) { 
+                        const tag = diasParaVencer <= 2 ? '🔥' : '⏳'; 
+                        if(diasParaVencer <= 2) criticalCount++; 
+                        alerts.push(`<span class="alert-item" style="color:${diasParaVencer < 0 ? 'var(--danger)' : 'var(--warning)'}" onclick="tab(null, 'aba-agenda')">${tag} PAGAR: ${g.desc} (Vence em ${diasParaVencer} dias)</span>`); 
+                    }
+
+                    if(isCartao) {
+                        tCPT += p.valor;
+                    }
+                }
+                parcelasAgenda.push({ gid: g.id, idx: idx, totalParc: g.parcelas.length, desc: g.desc, amb: g.amb, metodo: g.metodo, cartao: g.cartao, data: p.data, valor: p.valor, paga: p.paga });
+            });
+        });
+
+        // Alertas de Retiradas/Estornos Atrasados
+        db.retiradas.forEach(r => {
+            if(!r.concluida && r.data < hojeStr) {
+                criticalCount++;
+                alerts.push(`<span class="alert-item" style="color:var(--danger)" onclick="tab(null, 'aba-entregas')">🚨 RETIRADA ATRASADA: ${r.desc}</span>`);
+            }
+        });
+
+        // Somar Estornos de Retiradas Concluídas como entradas realizadas
+        const tEstornosRealizados = db.retiradas.filter(r => r.concluida).reduce((a,b) => a + b.valor, 0);
+
+        // Somar Faturas do Cartão que já foram liquidadas no aplicativo
+        const tFaturasTotalPagas = (db.faturasPagas || []).reduce((a, b) => a + b.valorTotal, 0);
+        
+        // Calcular saídas pagas que NÃO são de cartão
+        const tPagoNaoCartao = db.out.reduce((acc, g) => { 
+            if (g.metodo === "Cartão de Crédito") return acc; 
+            return acc + g.parcelas.filter(p => p.paga).reduce((sa, sp) => sa + sp.valor, 0); 
+        }, 0);
+        
+        // Calcular o saldo financeiro real atual
+        const saldoCaixa = (parseFloat(db.saldoInicial) || 0) + tInRealizado + tEstornosRealizados - tPagoNaoCartao - tFaturasTotalPagas;
+        const saldoLivre = saldoCaixa - tFuturo;
+
+        // Atualização da UI (Cards Dashboard)
+        document.getElementById('card-caixa').innerText = fmt(saldoCaixa);
+        document.getElementById('card-futuro').innerText = fmt(tFuturo);
+        document.getElementById('card-livre').innerText = fmt(saldoLivre);
+        document.getElementById('card-cartao-total').innerText = fmt(tCPT);
+        document.getElementById('card-livre-box').className = saldoLivre < 0 ? 'card card-free negative' : 'card card-free';
+        document.getElementById('intel-divida').innerText = `${parcelasAgenda.filter(p=>!p.paga).length} parcelas pendentes.`;
+
+        // Inteligência de Runway (Burn Rate)
+        const burnRate = tPagoOut / Math.max(1, (hoje.getMonth() + 1));
+        document.getElementById('intel-runway').innerText = burnRate > 0 ? `Dura aprox: ${(saldoCaixa/burnRate).toFixed(1)} meses` : "Burn Rate estável.";
+
+        // Delegação de renderização por escopos
+        renderAgenda(parcelasAgenda);
+        renderGastos();
+        renderCotacoes(alerts, hojeStr);
+        renderEntradas();
+        renderCartao(alerts, criticalCount);
+        renderFluxo(saldoCaixa);
+        renderCalendario();
+        
+        // Atualiza a barra de status inteligente no topo
+        updateStatusBar(saldoLivre, alerts, criticalCount);
+    }
+
+    /**
+     * ==========================================================================
+     * LÓGICA DE LOGÍSTICA / CALENDÁRIO / ESTORNOS / VISITAS (AGORA COM INTERVALO)
+     * ==========================================================================
+     */
+    function renderCalendario() {
+        const corpo = document.getElementById('cal-dias'); 
+        corpo.innerHTML = '';
+        
+        document.getElementById('cal-mes-ano').innerText = new Date(calAno, calMes, 1).toLocaleDateString('pt-br', {month:'long', year:'numeric'});
+        
+        const primDia = new Date(calAno, calMes, 1).getDay();
+        const diasNoMes = new Date(calAno, calMes + 1, 0).getDate();
+        
+        for(let i=0; i<primDia; i++) {
+            corpo.innerHTML += '<div class="cal-day" style="opacity:0; border-color:transparent;"></div>';
+        }
+        
+        for(let dia=1; dia<=diasNoMes; dia++) {
+            let dataStr = `${calAno}-${String(calMes+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+            let dtAtual = new Date(calAno, calMes, dia, 12, 0, 0); // Data exata iterada no loop do calendário
+            
+            let htmlEvents = '';
+            
+            // 1. Entregas Previstas (Verifica intervalo de janela ou data exata)
+            db.out.forEach(g => {
+                if(!g.dataEntrega) return;
+
+                const dIni = new Date(g.dataEntrega + "T12:00:00");
+                const dFim = g.dataEntregaFim ? new Date(g.dataEntregaFim + "T12:00:00") : dIni;
+                
+                // Se já estiver entregue e tiver a data real gravada, aparece SÓ no dia da entrega real
+                if (g.entregue && g.dataRealEntrega) {
+                    if (dataStr === g.dataRealEntrega) {
+                        htmlEvents += `<div class="event-dot" style="background:var(--success)"></div>`;
+                    }
+                } 
+                // Caso contrário (pendente), verifica se o dia do calendário iterado cai dentro da janela (ou é igual ao dia fixo)
+                else if (dtAtual >= dIni && dtAtual <= dFim) {
+                    let isJanela = g.dataEntregaFim && (g.dataEntrega !== g.dataEntregaFim);
+                    htmlEvents += `<div class="event-dot" style="background:var(--accent); ${isJanela ? 'opacity:0.5;' : ''}"></div>`;
+                }
+            });
+
+            // 2. Visitas Técnicas (Apenas orçamentos que possuem `dataVisita` marcada - ROXO)
+            db.cot.forEach(c => {
+                if(c.dataVisita === dataStr) {
+                    htmlEvents += `<div class="event-dot" style="background:var(--purple); border-radius:1px;"></div>`;
+                }
+            });
+
+            // 3. Retiradas / Estornos (Vermelho)
+            db.retiradas.forEach(r => {
+                if(r.data === dataStr) {
+                    htmlEvents += `<div class="event-dot" style="background:${r.concluida ? 'var(--success)' : 'var(--danger)'}"></div>`;
+                }
+            });
+
+            let isToday = (dia === hoje.getDate() && calMes === hoje.getMonth() && calAno === hoje.getFullYear());
+            
+            corpo.innerHTML += `
+            <div class="cal-day ${isToday ? 'today' : ''}" onclick="abrirDetalhesDia('${dataStr}')">
+                <div class="cal-num">${dia}</div>
+                <div class="cal-events">${htmlEvents}</div>
+            </div>`;
+        }
+    }
+
+    function abrirDetalhesDia(dataStr) {
+        const modal = document.getElementById('modal-logistica-dia');
+        const corpo = document.getElementById('ml-dia-corpo');
+        const titulo = document.getElementById('ml-dia-titulo');
+        const dtAtual = new Date(dataStr + "T12:00:00");
+        const dtFmt = dtAtual.toLocaleDateString('pt-br', {weekday:'long', day:'2-digit', month:'long'});
+        
+        titulo.innerText = dtFmt.toUpperCase();
+        corpo.innerHTML = '';
+
+        // 1. Entregas e Materiais daquele dia (Incluindo Janelas de Entrega)
+        const entregas = db.out.filter(g => {
+            if(!g.dataEntrega) return false;
+            
+            const dIni = new Date(g.dataEntrega + "T12:00:00");
+            const dFim = g.dataEntregaFim ? new Date(g.dataEntregaFim + "T12:00:00") : dIni;
+            
+            // Se já recebido, só exibe no dia real em que foi entregue
+            if (g.entregue && g.dataRealEntrega) {
+                return g.dataRealEntrega === dataStr;
+            } 
+            // Se não recebido, exibe em todos os dias que compreendem a janela de prazo
+            else {
+                return dtAtual >= dIni && dtAtual <= dFim;
+            }
+        });
+
+        if(entregas.length > 0) {
+            corpo.innerHTML += `<div class="section-header"><h3>🚚 Materiais / Entregas</h3></div>`;
+            entregas.forEach(g => {
+                let isJanela = g.dataEntregaFim && (g.dataEntrega !== g.dataEntregaFim);
+                corpo.innerHTML += `
+                <div class="log-item-expand" style="border-left: 4px solid var(--accent)">
+                    <div>
+                        <span class="log-tag" style="background:var(--accent); color:white">${g.amb}</span>
+                        <strong>${g.desc}</strong>
+                    </div>
+                    ${isJanela ? `<div style="font-size:9px; color:#0369a1; margin-top:4px; font-weight:800;">Intervalo de Janela: ${new Date(g.dataEntrega+"T12:00:00").toLocaleDateString('pt-br')} a ${new Date(g.dataEntregaFim+"T12:00:00").toLocaleDateString('pt-br')}</div>` : ''}
+                    <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+                        <small>Forn: ${g.fornecedor || 'N/A'}</small>
+                        <span class="pill ${g.entregue ? 'pill-success' : (isJanela ? 'pill-janela' : 'pill-warn')}">${g.entregue ? 'RECEBIDO' : (isJanela ? 'JANELA' : 'PENDENTE')}</span>
+                    </div>
+                    ${!g.entregue 
+                        ? `<button class="btn-action btn-success" style="width:100%; margin-top:10px; padding:8px;" onclick="confirmarEntregaRapida(${g.id}, '${dataStr}')">CONFIRMAR RECEBIMENTO</button>` 
+                        : `<button class="btn-action btn-outline" style="width:100%; margin-top:10px; padding:8px;" onclick="reverterEntregaRapida(${g.id})">DESFAZER RECEBIMENTO</button>`}
+                </div>`;
+            });
+        }
+
+        // 2. Visitas Técnicas / Orçamentos com ação
+        const visitas = db.cot.filter(c => c.dataVisita === dataStr);
+        if(visitas.length > 0) {
+            corpo.innerHTML += `<div class="section-header"><h3>💼 Visitas Agendadas</h3></div>`;
+            visitas.forEach(c => {
+                corpo.innerHTML += `
+                <div class="log-item-expand" style="border-left: 4px solid var(--purple)">
+                    <strong>${c.desc}</strong><br>
+                    <small>${c.amb} • Fornecedor: ${c.fornecedor || 'Pendente'}</small>
+                    <div class="buttons-row" style="margin-top:10px;">
+                        <button class="btn-action btn-warning" style="flex:1; padding:8px;" onclick="abrirModal('cot-edit', ${c.id}); document.getElementById('modal-logistica-dia').style.display='none';">ORÇAR AGORA</button>
+                        <button class="btn-action btn-outline" style="flex:1; padding:8px;" onclick="removerVisita(${c.id})">CANCELAR</button>
+                    </div>
+                </div>`;
+            });
+        }
+
+        // 3. Retiradas / Estornos (ação em vermelho obrigatória para o usuário)
+        const retiradas = db.retiradas.filter(r => r.data === dataStr);
+        if(retiradas.length > 0) {
+            corpo.innerHTML += `<div class="section-header"><h3>🚨 Retiradas / Estorno</h3></div>`;
+            retiradas.forEach(r => {
+                corpo.innerHTML += `
+                <div class="log-item-expand" style="border-left: 4px solid var(--danger)">
+                    <strong>${r.desc}</strong><br>
+                    <small>Valor do estorno: <b style="color:var(--danger)">${fmt(r.valor)}</b></small>
+                    ${!r.concluida ? `
+                    <button class="btn-action btn-danger" style="width:100%; margin-top:10px; padding:8px;" onclick="confirmarEstorno(${r.id})">CONFIRMAR ESTORNO</button>
+                    ` : `
+                    <div style="margin-top:10px; text-align:center; font-weight:800; color:var(--success); font-size:10px;">✅ ESTORNO CONCLUÍDO E SOMADO AO CAIXA</div>
+                    `}
+                </div>`;
+            });
+        }
+
+        if(corpo.innerHTML === '') corpo.innerHTML = '<div class="empty-state" style="padding:20px; text-align:center; color:#94a3b8; font-weight:900;">NENHUM COMPROMISSO LOGÍSTICO NESTE DIA.</div>';
+        
+        modal.style.display = 'flex';
+    }
+
+    // Ações logísticas diretas
+    function confirmarEntregaRapida(id, clickedDate) {
+        let g = db.out.find(x => x.id == id);
+        if(g) {
+            g.entregue = true;
+            g.dataRealEntrega = clickedDate; // Se ele foi recebido dentro da janela de dias, marca EXATAMENTE a data clicada
+            save(); render();
+            document.getElementById('modal-logistica-dia').style.display = 'none';
+            showToast("Entrega confirmada no local!");
+        }
+    }
+
+    function reverterEntregaRapida(id) {
+        let g = db.out.find(x => x.id == id);
+        if(g) {
+            g.entregue = false;
+            g.dataRealEntrega = '';
+            save(); render();
+            document.getElementById('modal-logistica-dia').style.display = 'none';
+            showToast("Recepção cancelada.");
+        }
+    }
+
+    function confirmarEstorno(rid) {
+        let r = db.retiradas.find(x => x.id == rid);
+        if(!r) return;
+        
+        openDialog("Confirmar Estorno no Caixa", `Deseja concluir a retirada de "${r.desc}" e inserir o valor de ${fmt(r.valor)} no caixa automaticamente?`, 'none', null, () => {
+            r.concluida = true;
+            db.in.push({ 
+                id: Date.now(), 
+                desc: `Estorno concluído: ${r.desc}`, 
+                cat: 'Estorno', 
+                valor: r.valor, 
+                data: hoje.toISOString().split('T')[0] 
+            });
+            save(); render(); 
+            document.getElementById('modal-logistica-dia').style.display = 'none';
+            showToast("Retirada concluída e caixa atualizado!");
+        });
+    }
+
+    // Modal de Retirada
+    function abrirModalRetirada() {
+        const sel = document.getElementById('r-vinc-gasto');
+        sel.innerHTML = '<option value="">Não vincular / Outro</option>';
+        
+        db.out.forEach(g => sel.innerHTML += `<option value="${g.id}">${g.desc} (${fmt(g.valor)})</option>`);
+        
+        document.getElementById('r-desc').value = '';
+        document.getElementById('r-valor').value = '';
+        document.getElementById('r-data').value = hoje.toISOString().split('T')[0];
+        document.getElementById('modal-retirada').style.display = 'flex';
+    }
+
+    function sugerirValorEstorno(gid) {
+        if(!gid) return;
+        const g = db.out.find(x => x.id == gid);
+        if(g) {
+            document.getElementById('r-valor').value = g.valor.toLocaleString('pt-br', {style:'currency', currency:'BRL'});
+            document.getElementById('r-desc').value = `Estorno de ${g.desc}`;
+        }
+    }
+
+    function salvarRetirada() {
+        const val = getRawValue('r-valor');
+        if(val <= 0) return;
+        
+        db.retiradas.push({
+            id: Date.now(),
+            desc: document.getElementById('r-desc').value,
+            data: document.getElementById('r-data').value,
+            valor: val,
+            vinculo: document.getElementById('r-vinc-gasto').value,
+            concluida: false
+        });
+        
+        save(); render();
+        document.getElementById('modal-retirada').style.display = 'none';
+        showToast("Estorno logístico agendado!");
+    }
+
+    /**
+     * ==========================================================================
+     * COTAÇÕES, ORÇAMENTOS E VISITAS (O CICLO DE VIDA DO ORÇAMENTO)
+     * ==========================================================================
+     */
+    function renderCotacoes(alerts, hojeStr) {
+        const corpo = document.getElementById('corpo-cotacoes'); 
+        corpo.innerHTML = '';
+        
+        db.cot.forEach(c => {
+            // Lógica de Alertas para o Status Bar
+            let diasParaCotar = c.data ? Math.ceil((new Date(c.data + "T12:00:00") - hoje) / 86400000) : 999;
+            if(c.status === 'A Orçar' && diasParaCotar <= 7) alerts.push(`<span class="alert-item" onclick="tab(null, 'aba-cotacoes')">🔍 COTAR: ${c.desc}</span>`);
+            if(c.dataVisita === hojeStr) alerts.push(`<span class="alert-item" onclick="tab(null, 'aba-entregas')" style="color:var(--purple)">💼 VISITA HOJE: ${c.desc}</span>`);
+
+            let budgetVal = c.budget || 0;
+            
+            // Renderização do HTML condicionado à existência de um Orçamento vs Visita
+            corpo.innerHTML += `
+            <div class="list-item" style="flex-direction:column; align-items:flex-start;">
+                <div style="display:flex; justify-content:space-between; width:100%;">
+                    <div class="item-main">
+                        <span class="item-title">${c.desc}</span>
+                        <span class="item-sub">${c.amb} • STATUS: ${c.status}</span>
+                        ${c.dataVisita ? `<span class="pill pill-purple" style="margin-top:4px;">Visita em: ${new Date(c.dataVisita + "T12:00:00").toLocaleDateString('pt-br')}</span>` : ''}
+                    </div>
+                    <div class="item-side">
+                        <span class="item-price" style="color:var(--warning)">Valor: ${c.valor ? fmt(c.valor) : (budgetVal > 0 ? `Alvo: ${fmt(budgetVal)}` : 'R$ Pendente')}</span>
+                    </div>
+                </div>
+                
+                <div class="buttons-row" style="margin-top: 15px;">
+                    ${c.status === 'A Orçar' 
+                        ? `<button class="btn-action btn-outline btn-small" style="flex:1" onclick="agendarVisita(${c.id})">📅 VISITAR</button>
+                           <button class="btn-action btn-warning btn-small" style="flex:1" onclick="abrirModal('cot-edit', ${c.id})">✏️ ORÇAR</button>` 
+                        : `<button class="btn-action btn-outline btn-small" style="flex:1" onclick="abrirModal('cot-edit', ${c.id})">EDITAR</button>
+                           <button class="btn-action btn-success btn-small" style="flex:2" onclick="abrirModal('out', ${c.id})">🛒 COMPRAR</button>`
+                    }
+                </div>
+            </div>`;
+        });
+        if(db.cot.length === 0) corpo.innerHTML = '<div class="empty-state" style="text-align:center; padding:20px; color:#94a3b8; font-weight:800;">Nenhum item em orçamento no momento.</div>';
+    }
+
+    function agendarVisita(cid) {
+        let c = db.cot.find(x => x.id == cid);
+        if(!c) return;
+        
+        openDialog("Agendar Visita Técnica", `Escolha a data da visita para o orçamento de:\n${c.desc}`, 'date', '', (dataStr) => {
+            if(dataStr) {
+                c.dataVisita = dataStr;
+                save(); render(); showToast("Visita técnica agendada. Ver calendário.");
+            }
+        });
+    }
+
+    function removerVisita(cid) {
+        let c = db.cot.find(x => x.id == cid);
+        if(c) {
+            c.dataVisita = '';
+            save(); render(); showToast("Agendamento de visita removido.");
+        }
+    }
+
+    /**
+     * ==========================================================================
+     * FUNÇÕES DE AUXÍLIO, PREENCHIMENTO E DASHBOARD
+     * ==========================================================================
+     */
+    function updateStatusBar(saldoLivre, alerts, criticalCount) {
+        const bar = document.getElementById('status-bar'); 
+        const icon = document.getElementById('sb-icon'); 
+        const text = document.getElementById('sb-text');
+        const alertContainer = document.getElementById('sb-alerts-container');
+
+        if(saldoLivre < 0) { 
+            bar.className = "status-bar sb-critical"; 
+            icon.innerText = "🚨"; 
+            text.innerText = "CRÍTICO: CAIXA NEGATIVO SE TUDO FOR PAGO."; 
+        } else if(criticalCount > 0) {
+            bar.className = "status-bar sb-critical"; 
+            icon.innerText = "⚠️"; 
+            text.innerText = "ALERTA: PENDÊNCIAS CRÍTICAS ATRASADAS!";
+        } else if(alerts.length > 0) { 
+            bar.className = "status-bar sb-alert"; 
+            icon.innerText = "🔔"; 
+            text.innerText = "AVISOS IMPORTANTES HOJE:"; 
+        } else { 
+            bar.className = "status-bar sb-ok"; 
+            icon.innerText = "✅"; 
+            text.innerText = "SISTEMA ONLINE E SEGURO. NENHUMA PENDÊNCIA."; 
+        }
+
+        // Mostra a lista de alertas para rolar caso hajam muitos
+        alertContainer.innerHTML = alerts.slice(0, 3).join('') + (alerts.length > 3 ? `<span class="alert-item">...e mais ${alerts.length - 3} avisos. Ver abas.</span>` : '');
+    }
+
+    function checkProviderMemory(nome) {
+        if(!nome) return;
+        const last = db.out.slice().reverse().find(g => g.fornecedor && g.fornecedor.toLowerCase() === nome.toLowerCase());
+        if(last && !document.getElementById('m-tel').value) {
+            document.getElementById('m-tel').value = last.tel || '';
+            showToast("WhatsApp recuperado do histórico automaticamente.");
+        }
+    }
+
+    function abrirAjusteSaldo() {
+        const atualStr = document.getElementById('card-caixa').innerText;
+        openDialog("Ajuste de Saldo Corretivo", `O sistema diz que você tem ${atualStr}.\nQual o valor exato no banco/caixa hoje?`, 'text', '', (v) => {
+            if(v) {
+                let real = getRawValue({value: v});
+                let atual = parseFloat(atualStr.replace(/\D/g,''))/100;
+                let diff = real - atual;
+                
+                if(Math.abs(diff) < 0.1) {
+                    showToast("Saldo já confere. Nenhum ajuste necessário.");
+                    return;
+                }
+                if(diff > 0) abrirModal('in', null, diff);
+                else abrirModal('out', null, Math.abs(diff));
+            }
+        });
+        
+        // Aplica a mascara no dialog modal caso o usuário clique
+        setTimeout(() => {
+            const diaInput = document.getElementById('cd-input');
+            if(diaInput) { diaInput.oninput = () => formatCurrencyMask(diaInput); }
+        }, 100);
+    }
+
+    function openDialog(t, m, type, def, cb) {
+        document.getElementById('cd-title').innerText = t; 
+        document.getElementById('cd-msg').innerText = m;
+        
+        const inpText = document.getElementById('cd-input'); 
+        const inpDate = document.getElementById('cd-input-date');
+        
+        inpText.style.display = 'none';
+        inpDate.style.display = 'none';
+
+        if(type === 'text') {
+            inpText.style.display = 'block';
+            inpText.value = def || '';
+        } else if (type === 'date') {
+            inpDate.style.display = 'block';
+            inpDate.value = def || '';
+        }
+
+        document.getElementById('cd-btn-ok').onclick = () => { 
+            let finalValue = null;
+            if(type === 'text') finalValue = inpText.value;
+            if(type === 'date') finalValue = inpDate.value;
+            cb(finalValue); 
+            fecharDialog(); 
+        };
+        document.getElementById('custom-dialog').style.display = 'flex';
+    }
+
+    function fecharDialog() { 
+        document.getElementById('custom-dialog').style.display = 'none'; 
+    }
+
+    /**
+     * ==========================================================================
+     * FUNÇÕES DE NÚCLEO E GESTÃO DAS OUTRAS ABAS (AGENDA, GASTOS, ENTRADAS)
+     * ==========================================================================
+     */
+    function handleProjectChange(val) {
+        if (val === 'NOVO_PROJETO') {
+            openDialog("Novo Projeto", "Digite o nome da nova obra/projeto:", 'text', "", (nome) => {
+                if(nome && !appData.projects[nome]) {
+                    appData.projects[nome] = defaultDb(nome); 
+                    appData.current = nome; 
+                    db = appData.projects[nome]; 
+                    save(); render(); showToast("Obra criada com sucesso!");
+                }
+            });
+        } else { 
+            appData.current = val; 
+            db = appData.projects[val]; 
+            save(); render(); showToast(`Projeto "${val}" carregado!`); 
+        }
+    }
+
+    function renameProject() {
+        openDialog("Renomear Obra", "Novo nome para este projeto:", 'text', db.projectName, (n) => {
+            if(n && n !== db.projectName) {
+                let old = appData.current; 
+                db.projectName = n; 
+                appData.projects[n] = db; 
+                delete appData.projects[old]; 
+                appData.current = n; 
+                save(); render();
+                showToast("Nome atualizado.");
+            }
+        });
+    }
+
+    function renderAgenda(parcelas) {
+        if (document.getElementById('header-filtro-agenda').innerHTML !== '') return;
+        const corpo = document.getElementById('corpo-agenda'); 
+        corpo.innerHTML = '';
+        
+        parcelas.sort((a,b) => new Date(a.data) - new Date(b.data));
+        let currentMes = "";
+        
+        parcelas.forEach(p => {
+            let labelMes = (p.metodo === 'Cartão de Crédito') ? calcularMesFatura(p.data, p.cartao) : new Date(p.data+"T12:00:00").toLocaleDateString('pt-br', {month:'long', year:'numeric'}).toUpperCase();
+            
+            if(labelMes !== currentMes) { 
+                currentMes = labelMes; 
+                corpo.innerHTML += `<div class="section-header"><h3>${labelMes}</h3></div>`; 
+            }
+            
+            corpo.innerHTML += `
+            <div class="list-item ${p.paga ? 'pago' : ''}">
+                <div style="width:20px; margin-right:10px;">
+                    <input type="checkbox" class="chk-agenda" value="${p.gid}|${p.idx}" onclick="updateSelectionCount('agenda')">
+                </div>
+                <div class="item-main" onclick="${!p.paga ? `pagar(${p.gid},${p.idx})` : ''}">
+                    <span class="item-title">${p.desc}</span>
+                    <span class="item-sub">Parcela: ${p.idx+1}/${p.totalParc} • Vence: ${new Date(p.data+"T12:00:00").toLocaleDateString('pt-br')}</span>
+                    <span class="item-sub">${p.metodo === 'Cartão de Crédito' ? '💳 '+p.cartao : p.metodo}</span>
+                </div>
+                <div class="item-side">
+                    <span class="item-price" style="color:${p.paga ? '#94a3b8' : 'var(--danger)'}">${fmt(p.valor)}</span>
+                    <span class="pill ${p.paga ? 'pill-success' : 'pill-danger'}">${p.paga ? 'PAGO' : 'PENDENTE'}</span>
+                </div>
+            </div>`;
+        });
+    }
+
+    function renderGastos() {
+        const corpo = document.getElementById('corpo-gastos'); 
+        corpo.innerHTML = '';
+        const txt = document.getElementById('filtro-texto').value.toLowerCase();
+        const cat = document.getElementById('filtro-cat').value;
+        
+        db.out.filter(g => g.desc.toLowerCase().includes(txt) && (cat === "" || g.cat === cat)).forEach(g => {
+            corpo.innerHTML += `
+            <div class="list-item">
+                <div style="width:20px; margin-right:10px;">
+                    <input type="checkbox" class="chk-out" value="${g.id}" onclick="updateSelectionCount('out')">
+                </div>
+                <div class="item-main" onclick="abrirModal('out-edit', ${g.id})">
+                    <span class="item-title">${g.desc}</span>
+                    <span class="item-sub">${g.amb} • ${g.cat}</span>
+                </div>
+                <div class="item-side">
+                    <span class="item-price">${fmt(g.valor)}</span>
+                    <span class="item-sub" style="font-weight:900;">${g.metodo}</span>
+                </div>
+            </div>`;
+        });
+
+        const selCat = document.getElementById('filtro-cat');
+        if(selCat.options.length <= 1) {
+            db.cats.forEach(c => selCat.innerHTML += `<option value="${c}">${c}</option>`);
+        }
+    }
+
+    function renderEntradas() {
+        const corpo = document.getElementById('corpo-entradas'); 
+        corpo.innerHTML = '';
+        
+        db.in.sort((a,b) => new Date(b.data) - new Date(a.data)).forEach(i => {
+            corpo.innerHTML += `
+            <div class="list-item">
+                <div class="item-main">
+                    <span class="item-title">${i.desc}</span>
+                    <span class="item-sub">${new Date(i.data+"T12:00:00").toLocaleDateString('pt-br')} • ${i.cat}</span>
+                </div>
+                <div class="item-side">
+                    <span class="item-price" style="color:var(--success)">+ ${fmt(i.valor)}</span>
+                </div>
+            </div>`;
+        });
+    }
+
+    function renderFluxo(caixaAtual) {
+        const corpo = document.getElementById('corpo-fluxo'); 
+        corpo.innerHTML = '';
+        
+        let ac = caixaAtual - getRawValue('sim-val');
+        
+        for(let i=0; i<12; i++) {
+            let d = new Date(hoje.getFullYear(), hoje.getMonth() + i, 1);
+            
+            let sIn = db.in.filter(x => new Date(x.data+"T12:00:00").getMonth() === d.getMonth() && new Date(x.data+"T12:00:00").getFullYear() === d.getFullYear()).reduce((a,b)=>a+b.valor,0);
+            
+            let sOut = 0;
+            db.out.forEach(g => g.parcelas.forEach(p => {
+                let dp = new Date(p.data+"T12:00:00");
+                if(!p.paga && dp.getMonth() === d.getMonth() && dp.getFullYear() === d.getFullYear()) sOut += p.valor;
+            }));
+            
+            ac = (ac + sIn) - sOut;
+            
+            corpo.innerHTML += `
+            <div class="fluxo-card" style="${ac < 0 ? 'border-color:var(--danger); background:#fff1f2' : ''}">
+                <div class="fluxo-mes">${d.toLocaleDateString('pt-br', {month:'long', year:'2-digit'}).toUpperCase()}</div>
+                <div class="fluxo-vals">Entra: <b style="color:var(--success)">${fmt(sIn)}</b><br>Sai: <b style="color:var(--danger)">${fmt(sOut)}</b></div>
+                <div class="fluxo-saldo" style="color:${ac < 0 ? 'var(--danger)' : 'var(--primary)'}">${fmt(ac)}</div>
+            </div>`;
+        }
+    }
+
+    function renderCartao(alerts, criticalCount) {
+        const corpo = document.getElementById('corpo-cartao'); 
+        corpo.innerHTML = '';
+        let cardsPendentes = {};
+        
+        db.out.filter(g => g.metodo === "Cartão de Crédito").forEach(g => {
+            g.parcelas.filter(p => !p.paga).forEach((p, idx) => {
+                let mes = calcularMesFatura(p.data, g.cartao);
+                let k = `${g.cartao}|${mes}`;
+                if(!cardsPendentes[k]) cardsPendentes[k] = { c: g.cartao, m: mes, v: 0 };
+                cardsPendentes[k].v += p.valor;
+            });
+        });
+
+        // Loop e integração com os alerts para o mobile
+        for(let k in cardsPendentes) {
+            let grp = cardsPendentes[k];
+            corpo.innerHTML += `
+            <div class="list-item" style="border-left:4px solid var(--purple)">
+                <div class="item-main">
+                    <span class="item-title">💳 FATURA: ${grp.c}</span>
+                    <span class="item-sub">MÊS DE REFERÊNCIA: ${grp.m}</span>
+                </div>
+                <div class="item-side">
+                    <span class="item-price">${fmt(grp.v)}</span>
+                    <button class="btn-action btn-success btn-small" style="margin-top:5px;" onclick="pagarFaturaConsolidada('${grp.c}', '${grp.m}', ${grp.v})">PAGAR</button>
+                </div>
+            </div>`;
+        }
+    }
+
+    function pagar(gid, idx) {
+        let g = db.out.find(x => x.id == gid);
+        if(g) { 
+            g.parcelas[idx].paga = true; 
+            save(); render(); showToast("Parcela liquidada com sucesso!"); 
+        }
+    }
+
+    /**
+     * ==========================================================================
+     * GESTÃO E COMPORTAMENTO DO MODAL DE CRIAÇÃO (DESKTOP -> MOBILE)
+     * ==========================================================================
+     */
+    function abrirModal(t, idOrig = null, valorPre = null) {
+        document.getElementById('m-tipo').value = t;
+        document.getElementById('m-id-orig').value = idOrig;
+        
+        document.getElementById('m-div-cat-out').style.display = 'block';
+        document.getElementById('m-div-cat-in').style.display = 'none';
+        document.getElementById('m-div-in-freq').style.display = 'none';
+        document.getElementById('m-div-forn').style.display = 'block';
+        document.getElementById('m-div-finan').style.display = 'block';
+        document.getElementById('m-div-budget').style.display = 'none';
+        
+        if(t === 'in') {
+            document.getElementById('m-titulo').innerText = "NOVA ENTRADA";
+            document.getElementById('m-div-cat-out').style.display = 'none';
+            document.getElementById('m-div-cat-in').style.display = 'block';
+            document.getElementById('m-div-in-freq').style.display = 'block';
+            document.getElementById('m-div-forn').style.display = 'none';
+            document.getElementById('m-div-finan').style.display = 'none';
+        } else if(t === 'cot-new') {
+            document.getElementById('m-titulo').innerText = "NOVO ITEM A ORÇAR";
+            document.getElementById('m-div-finan').style.display = 'none';
+            document.getElementById('m-div-budget').style.display = 'block';
+        } else if (t === 'cot-edit') {
+            document.getElementById('m-titulo').innerText = "DEFINIR VALOR (ORÇAMENTO)";
+            document.getElementById('m-div-finan').style.display = 'none';
+        } else if (t === 'out') {
+            document.getElementById('m-titulo').innerText = idOrig ? "CONVERTER PARA GASTO REAL" : "NOVO GASTO";
+        }
+        
+        document.getElementById('m-amb').innerHTML = db.ambs.map(a => `<option value="${a}">${a}</option>`).join('') + '<option value="ADD_NEW">+ NOVO AMBIENTE...</option>';
+        document.getElementById('m-cat').innerHTML = db.cats.map(c => `<option value="${c}">${c}</option>`).join('') + '<option value="ADD_NEW">+ NOVA CATEGORIA...</option>';
+        document.getElementById('m-cartao').innerHTML = db.cards.map(c => `<option value="${c.nome}">${c.nome}</option>`).join('');
+        
+        ["m-desc","m-valor","m-data","m-forn","m-tel","m-obs","m-budget","m-novo-amb","m-novo-cat"].forEach(i => document.getElementById(i).value = '');
+        document.getElementById('m-data').value = hoje.toISOString().split('T')[0];
+        
+        if(valorPre) {
+            document.getElementById('m-valor').value = valorPre.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            document.getElementById('m-desc').value = "Ajuste Corretivo de Saldo";
+            document.getElementById('m-cat').value = 'Ajuste de Saldo';
+            if(t === 'in') document.getElementById('m-cat-in').value = 'Ajuste de Saldo';
+        }
+        
+        // Conversão dos dados se vier de um clique pre-existente
+        if(idOrig) {
+            let item = (t === 'out-edit') ? db.out.find(x=>x.id==idOrig) : db.cot.find(x=>x.id==idOrig);
+            if(item) {
+                document.getElementById('m-desc').value = item.desc;
+                document.getElementById('m-amb').value = item.amb;
+                document.getElementById('m-cat').value = item.cat || '';
+                document.getElementById('m-obs').value = item.obs || '';
+                if(item.fornecedor) document.getElementById('m-forn').value = item.fornecedor;
+                if(item.valor) document.getElementById('m-valor').value = item.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            }
+        }
+        
+        toggleCondicao(); 
+        toggleMetodo(); 
+        calcTudo();
+        
+        document.getElementById('modal').style.display = 'flex';
+    }
+
+    function fecharModal() { 
+        document.getElementById('modal').style.display = 'none'; 
+    }
+
+    function toggleNovaCat() { 
+        document.getElementById('m-novo-cat').style.display = document.getElementById('m-cat').value === 'ADD_NEW' ? 'block' : 'none'; 
+    }
+    
+    function toggleNovoAmb() { 
+        document.getElementById('m-novo-amb').style.display = document.getElementById('m-amb').value === 'ADD_NEW' ? 'block' : 'none'; 
+    }
+    
+    function toggleMetodo() { 
+        document.getElementById('div-cartao-nome').style.display = document.getElementById('m-metodo').value === 'Cartão de Crédito' ? 'block' : 'none'; 
+    }
+    
+    function toggleCondicao() {
+        const v = document.getElementById('m-pagto').value;
+        document.getElementById('d-parc').style.display = v === 'parc' ? 'block' : 'none';
+        document.getElementById('d-perc').style.display = v === 'perc' ? 'block' : 'none';
+        document.getElementById('d-mix').style.display = v === 'mix' ? 'block' : 'none';
+    }
+    
+    function toggleInFreqOptions() {
+        const f = document.getElementById('in-freq').value;
+        document.getElementById('div-in-weeks').style.display = f === 'semanal' ? 'block' : 'none';
+        document.getElementById('div-in-months').style.display = f === 'mensal' ? 'block' : 'none';
+    }
+
+    function calcTudo() {
+        const v = getRawValue('m-valor');
+        document.getElementById('parc-fixa-val').innerText = fmt(v / (parseInt(document.getElementById('m-qtd').value) || 1));
+        
+        const p1 = parseFloat(document.getElementById('p1-perc').value) || 0;
+        document.getElementById('p2-perc').value = 100 - p1;
+        document.getElementById('p1-val-label').innerText = fmt(v * (p1/100));
+        document.getElementById('p2-val-label').innerText = fmt(v * ((100-p1)/100));
+        
+        const ms = parseFloat(document.getElementById('mix-sinal-p').value) || 0;
+        const mq = parseInt(document.getElementById('mix-parc-qtd').value) || 1;
+        document.getElementById('mix-sinal-v').innerText = fmt(v * (ms/100));
+        document.getElementById('mix-parc-v').innerText = fmt((v * (1 - (ms/100))) / mq);
+    }
+
+    function salvar() {
+        const t = document.getElementById('m-tipo').value;
+        const idOrig = document.getElementById('m-id-orig').value;
+        const val = getRawValue('m-valor');
+        
+        if (t !== 'cot-new' && val <= 0) { 
+            showToast("O valor não pode ser zero!", "error"); 
+            return; 
+        }
+
+        let amb = document.getElementById('m-amb').value; 
+        if(amb === 'ADD_NEW') { 
+            amb = document.getElementById('m-novo-amb').value; 
+            db.ambs.push(amb); 
+        }
+        
+        let cat = (t === 'in') ? document.getElementById('m-cat-in').value : document.getElementById('m-cat').value;
+        if(cat === 'ADD_NEW') { 
+            cat = document.getElementById('m-novo-cat').value; 
+            db.cats.push(cat); 
+        }
+
+        const base = { 
+            id: Date.now(), 
+            desc: document.getElementById('m-desc').value, 
+            amb: amb, 
+            cat: cat, 
+            valor: val, 
+            obs: document.getElementById('m-obs').value, 
+            fornecedor: document.getElementById('m-forn').value, 
+            tel: document.getElementById('m-tel').value, 
+            parcelas: [] 
+        };
+
+        if (t === 'out' || t === 'out-edit') {
+            const pag = document.getElementById('m-pagto').value;
+            base.metodo = document.getElementById('m-metodo').value;
+            base.cartao = document.getElementById('m-cartao').value;
+            let dIni = document.getElementById('m-data').value;
+            
+            // Divisão de parcelas com inteligência de meio de pagamento
+            if(pag === 'parc') {
+                let q = parseInt(document.getElementById('m-qtd').value);
+                let dP = (base.metodo === 'Cartão de Crédito') ? dIni : document.getElementById('m-data-i').value;
+                for(let i=0; i<q; i++) {
+                    let d = new Date(dP + "T12:00:00"); 
+                    d.setMonth(d.getMonth() + i);
+                    base.parcelas.push({ data: d.toISOString().split('T')[0], valor: val/q, paga: false });
+                }
+            } else if(pag === 'perc') {
+                base.parcelas.push({ data: document.getElementById('p1-data').value, valor: val * (parseFloat(document.getElementById('p1-perc').value)/100), paga: false });
+                base.parcelas.push({ data: document.getElementById('p2-data').value, valor: val * (parseFloat(document.getElementById('p2-perc').value)/100), paga: false });
+            } else {
+                let sP = parseFloat(document.getElementById('mix-sinal-p').value)/100;
+                base.parcelas.push({ data: document.getElementById('mix-sinal-d').value, valor: val * sP, paga: false });
+                let q = parseInt(document.getElementById('mix-parc-qtd').value);
+                for(let i=0; i<q; i++) {
+                    let d = new Date(document.getElementById('mix-parc-d').value + "T12:00:00"); 
+                    d.setMonth(d.getMonth() + i);
+                    base.parcelas.push({ data: d.toISOString().split('T')[0], valor: (val * (1-sP))/q, paga: false });
+                }
+            }
+            
+            if (t === 'out-edit') {
+                db.out = db.out.filter(x => x.id != idOrig);
+            }
+            
+            db.out.push(base);
+            
+            // Converte Orçamento -> Compra
+            if (idOrig && t === 'out') {
+                db.cot = db.cot.filter(x => x.id != idOrig);
+            }
+            
+            showToast("Gasto salvo e lançado na agenda!");
+            abrirLogistica(base.id);
+
+        } else if (t === 'cot-edit') {
+            let idx = db.cot.findIndex(x => x.id == idOrig);
+            if(idx > -1) {
+                db.cot[idx].valor = val;
+                db.cot[idx].status = 'Orçado';
+                db.cot[idx].fornecedor = base.fornecedor;
+            }
+            showToast("Preço do orçamento atualizado.");
+
+        } else if (t === 'in') { 
+            base.data = document.getElementById('m-data').value; 
+            db.in.push(base); 
+            showToast("Entrada financeira registrada com sucesso!"); 
+        
+        } else if (t === 'cot-new') { 
+            base.data = document.getElementById('m-data').value; 
+            base.status = 'A Orçar'; 
+            base.budget = getRawValue('m-budget'); 
+            db.cot.push(base); 
+            showToast("Novo item para orçamento adicionado na fila!"); 
+        }
+
+        save(); 
+        fecharModal(); 
+        render();
+    }
+
+    function pagarFaturaConsolidada(cartao, mes, valor) {
+        openDialog("Liquidar Fatura", `Cartão: ${cartao}\nFatura do Mês: ${mes}\n\nDigite qual foi o valor TOTAL exato pago ao banco:`, 'text', valor.toFixed(2), (v) => {
+            if(v) {
+                let pagoReal = getRawValue({value:v});
+                db.faturasPagas.push({ id: Date.now(), cartao, mes, valorTotal: pagoReal, dataPagamento: hoje.toISOString().split('T')[0] });
+                db.out.forEach(g => {
+                    if(g.metodo === "Cartão de Crédito" && g.cartao === cartao) {
+                        g.parcelas.forEach(p => { 
+                            if(calcularMesFatura(p.data, cartao) === mes) p.paga = true; 
+                        });
+                    }
+                });
+                save(); render(); showToast("Fatura Paga e Caixa descontado!");
+            }
+        });
+        
+        setTimeout(() => {
+            const dInp = document.getElementById('cd-input');
+            if(dInp) dInp.oninput = () => formatCurrencyMask(dInp);
+        }, 100);
+    }
+
+    function calcularMesFatura(dataGasto, cartaoNome) {
+        const d = new Date(dataGasto + "T12:00:00");
+        const conf = db.cards.find(c => c.nome === cartaoNome);
+        if(!conf) return d.toLocaleDateString('pt-br', {month:'long', year:'numeric'}).toUpperCase();
+        
+        let mes = d.getMonth();
+        let ano = d.getFullYear();
+        
+        if(d.getDate() >= conf.fechamento) { 
+            mes++; 
+            if(mes > 11) { 
+                mes = 0; 
+                ano++; 
+            } 
+        }
+        return new Date(ano, mes, 1).toLocaleDateString('pt-br', {month:'long', year:'numeric'}).toUpperCase();
+    }
+
+    function abrirLogistica(gid) { 
+        document.getElementById('ml-gid').value = gid; 
+        document.getElementById('modal-logistica').style.display = 'flex'; 
+    }
+    
+    function toggleJanelaLogistica() { 
+        const t = document.getElementById('ml-tipo-data').value; 
+        document.getElementById('ml-div-fixa').style.display = t === 'fixa' ? 'block' : 'none'; 
+        document.getElementById('ml-div-janela').style.display = t === 'janela' ? 'block' : 'none'; 
+    }
+    
+    function salvarAgendamentoLogistica() {
+        const gid = document.getElementById('ml-gid').value; 
+        const g = db.out.find(x => x.id == gid); 
+        const t = document.getElementById('ml-tipo-data').value;
+        
+        g.dataEntrega = t === 'fixa' ? document.getElementById('ml-data-unica').value : document.getElementById('ml-data-ini').value;
+        g.dataEntregaFim = t === 'janela' ? document.getElementById('ml-data-fim').value : '';
+        g.entregue = false; 
+        
+        save(); 
+        document.getElementById('modal-logistica').style.display = 'none'; 
+        render(); 
+        showToast("Logística de Recebimento Agendada com Sucesso!");
+    }
+
+    function addNovoCartao() {
+        const n = document.getElementById('nc-nome').value;
+        const f = document.getElementById('nc-fech').value;
+        const v = document.getElementById('nc-venc').value;
+        
+        if(!n || !f || !v) return;
+        
+        db.cards.push({ nome: n, fechamento: parseInt(f), vencimento: parseInt(v) });
+        save(); 
+        renderCartaoConfig(); 
+        document.getElementById('nc-nome').value = '';
+    }
+
+    function renderCartaoConfig() {
+        const c = document.getElementById('lista-cartoes-config');
+        c.innerHTML = db.cards.map((car, idx) => `
+            <div style="background:#fff; padding:10px; border-radius:10px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:center; border:1px solid #eee">
+                <span style="font-weight:900">${car.nome} (Fecha: ${car.fechamento} / Vence: ${car.vencimento})</span>
+                <button onclick="db.cards.splice(${idx},1); save(); renderCartaoConfig();" style="color:var(--danger); background:none; border:none; font-weight:900;">REMOVER</button>
+            </div>
+        `).join('') || '<div class="empty-state" style="padding:10px">Nenhum cartão cadastrado.</div>';
+    }
+
+    function abrirModalCartao() { 
+        renderCartaoConfig(); 
+        document.getElementById('modal-config-cartao').style.display = 'flex'; 
+    }
+    
+    function updateSelectionCount(ctx) { 
+        const n = document.querySelectorAll(`.chk-${ctx}:checked`).length; 
+        document.getElementById(`bulk-${ctx}`).style.display = n > 0 ? 'flex' : 'none'; 
+        if(document.getElementById(`bulk-${ctx}-count`)) document.getElementById(`bulk-${ctx}-count`).innerText = `${n} selecionados`; 
+    }
+    
+    function bulkExecute(ctx, act) {
+        const sel = Array.from(document.querySelectorAll(`.chk-${ctx}:checked`)).map(c => c.value);
+        openDialog("Confirmação de Ação em Massa", `Você tem certeza que quer executar essa ação em ${sel.length} itens da sua base?`, 'none', null, () => {
+            if(ctx === 'agenda') { 
+                sel.forEach(v => { 
+                    const [id, idx] = v.split('|'); 
+                    let g = db.out.find(x=>x.id==id); 
+                    if(act==='pagar') g.parcelas[idx].paga=true; 
+                    else g.parcelas.splice(idx,1); 
+                }); 
+            }
+            else { 
+                if(act==='deletar') db.out = db.out.filter(g => !sel.includes(g.id.toString())); 
+            }
+            save(); render(); showToast("Ação concluída nos itens.");
+        });
+    }
+
+    function exportarDados() { 
+        db.lastBackup = Date.now(); 
+        save(); 
+        const a = document.createElement('a'); 
+        a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData)); 
+        a.download = `elite_backup_${new Date().toLocaleDateString()}.json`; 
+        a.click(); 
+    }
+    
+    function importarDados(inp) { 
+        const r = new FileReader(); 
+        r.onload = (e) => { 
+            appData = JSON.parse(e.target.result); 
+            db = appData.projects[appData.current]; 
+            save(); 
+            render(); 
+            showToast("Dados de Backup importados com sucesso!"); 
+        }; 
+        r.readAsText(inp.files[0]); 
+    }
+    
+    function exportarCSV() { 
+        let csv = "Tipo,Data,Descricao,Ambiente,Valor,Status\n"; 
+        db.out.forEach(g => g.parcelas.forEach(p => csv += `Saida,${p.data},"${g.desc}","${g.amb}",${p.valor},${p.paga?'Pago':'Pendente'}\n`)); 
+        const a = document.createElement('a'); 
+        a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv); 
+        a.download = `relatorio_obra_mobile.csv`; 
+        a.click(); 
+    }
+
+    function updateGlobal() { 
+        db.saldoInicial = getRawValue('dash-saldo'); 
+        db.dataSaldoInicial = document.getElementById('dash-data-saldo').value; 
+        save(); 
+        render(); 
+    }
+    
+    function updateDeliveryDate(v) { 
+        db.deliveryDate = v; 
+        save(); 
+        render(); 
+    }
+    
+    function mudarMes(s) { 
+        calMes += s; 
+        if(calMes > 11) { calMes = 0; calAno++; } 
+        if(calMes < 0) { calMes = 11; calAno--; } 
+        render(); 
+    }
+
+    // Inicialização da interface
+    window.onload = render;
+
+</script>
+</body>
+</html>
